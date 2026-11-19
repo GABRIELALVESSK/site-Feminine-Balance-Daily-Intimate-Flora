@@ -1,0 +1,31 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="0bb0455c-5678-2925-73cd-848e8e465c77")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,92676,(e,i,a)=>{let t="/editorial-clinical-standards";(window.__NEXT_P=window.__NEXT_P||[]).push([t,()=>e.r(718013)]),i.hot&&i.hot.dispose(function(){window.__NEXT_P.push([t])})},718013,e=>{"use strict";var i=e.i(391398),a=e.i(958678),t=e.i(760814),n=e.i(148225),r=e.i(573099);let s=t.U.div.withConfig({displayName:"editorial-clinical-standards__Container",componentId:"sc-7fa3cf0f-0"})`
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-48);
+  color: var(--text-primary);
+`,o=t.U.h1.withConfig({displayName:"editorial-clinical-standards__Title",componentId:"sc-7fa3cf0f-1"})`
+  ${n.Bj}
+  margin-bottom: var(--spacing-24);
+`,c=t.U.h2.withConfig({displayName:"editorial-clinical-standards__SectionTitle",componentId:"sc-7fa3cf0f-2"})`
+  ${n.Bj}
+  margin-top: var(--spacing-48);
+  margin-bottom: var(--spacing-24);
+`,d=t.U.h3.withConfig({displayName:"editorial-clinical-standards__SubSectionTitle",componentId:"sc-7fa3cf0f-3"})`
+  ${n.n7}
+  font-weight: bold;
+  margin-top: var(--spacing-24);
+  margin-bottom: var(--spacing-8);
+`,l=t.U.p.withConfig({displayName:"editorial-clinical-standards__Paragraph",componentId:"sc-7fa3cf0f-4"})`
+  ${n.n7}
+  margin-bottom: var(--spacing-24);
+`,h=t.U.ul.withConfig({displayName:"editorial-clinical-standards__List",componentId:"sc-7fa3cf0f-5"})`
+  margin-left: var(--spacing-24);
+  list-style-type: disc;
+`,u=t.U.li.withConfig({displayName:"editorial-clinical-standards__ListItem",componentId:"sc-7fa3cf0f-6"})`
+  ${n.n7}
+  margin-bottom: var(--spacing-8);
+`,p=()=>(0,i.jsxs)(a.default,{children:[(0,i.jsx)("title",{children:`Our Editorial Process • ${r.default.brand}`}),(0,i.jsx)("meta",{name:"description",content:"At Seed, we're committed to providing you with trustworthy, accessible, and accurate information so you're equipped to care for your health and wellness. We use an established Editorial Process to ensure we're giving you the best possible information."})]});e.s(["default",0,()=>(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(p,{}),(0,i.jsxs)(s,{children:[(0,i.jsx)(o,{children:"Our Editorial Process"}),(0,i.jsx)(l,{children:"At Seed, we’re committed to providing you with trustworthy, accessible, and accurate information so you’re equipped to care for your health and wellness. We use an established Editorial Process to ensure we’re giving you the best possible information."}),(0,i.jsx)(l,{children:"Our Editorial Process was developed by the Seed team. It’s the backbone of everything we do. But what is this process? How do we ensure that everything we publish meets our standards?"}),(0,i.jsx)(l,{children:"Our team creates and edits every piece of content based on the 4 pillars of our editorial process. These pillars — (1) earning and maintaining trust; (2) keeping high journalistic standards; (3) prioritizing accuracy, empathy, and inclusion; and (4) continual monitoring and updating of content — ensure that you can always find the timely, evidence-based information you need."}),(0,i.jsx)(c,{children:"Earning and Maintaining Trust"}),(0,i.jsx)(l,{children:"Health information is easy to find but it can be confusing, overwhelming, inaccurate, irrelevant, or inaccessible. We’re here to change that."}),(0,i.jsx)(l,{children:"We provide content that is trustworthy, accurate, evidence-based, clear, understandable, accessible, empathetic, and actionable."}),(0,i.jsx)(c,{children:"Keeping High Journalistic Standards"}),(0,i.jsx)(l,{children:"You come to Seed to get accurate information about your health, so it’s our responsibility to set high journalistic standards. Our news and educational content is unbiased, balanced, timely, actionable, research-backed, honest, and comprehensive. Our feature content brings forward individual perspectives with empathy, candor, and respect."}),(0,i.jsx)(d,{children:"Here’s How We Ensure We Meet These Standards:"}),(0,i.jsxs)(h,{children:[(0,i.jsxs)(u,{children:[(0,i.jsx)("strong",{children:"We carefully select contributors and regularly train them."})," ","Our in-house editorial team carefully selects expert writers and contributors. We vet our content creators for subject matter expertise and relevant life experience. We train them on research and sourcing best practices, and we provide regular feedback and ongoing coaching."]}),(0,i.jsxs)(u,{children:[(0,i.jsx)("strong",{children:"Our health information is reviewed for medical accuracy by medical experts."})," ","Seed is composed of scientists and healthcare professionals from research institutions, professional organizations, and private practice with varied and extensive expertise in their respective fields. Along with their knowledge in a variety of medical specialties, our medical reviewers bring an added perspective thanks to their experience in clinical practice, research, and patient advocacy."]}),(0,i.jsxs)(u,{children:[(0,i.jsx)("strong",{children:"We thoroughly vet all the brands we partner with and mention in our content."})," ","Our Brand and Content Integrity team researches the business practices of partner brands and evaluates their medical and health claims against the current body of scientific evidence."]})]}),(0,i.jsx)(c,{children:"Prioritizing Accuracy, Empathy, and Inclusivity"}),(0,i.jsx)(l,{children:"We want to make sure that everything we publish is accessible and understandable to our readers. As such, we rely on a proprietary style guide based on the Associated Press Stylebook. This ensures our writers and editors are focusing on readability, clarity, empathy, inclusivity, real-life application, quality sourcing, and clear citations."})]})]})])}]);
+
+//# debugId=0bb0455c-5678-2925-73cd-848e8e465c77
+//# sourceMappingURL=11htf3jwmxpgb.js.map
