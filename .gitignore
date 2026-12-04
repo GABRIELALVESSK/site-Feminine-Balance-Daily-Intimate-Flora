@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 _cdp_*/
 _cdp_tmp/
+_compressed_assets_cache/

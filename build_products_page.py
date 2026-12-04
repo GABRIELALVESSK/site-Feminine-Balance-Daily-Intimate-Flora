@@ -498,8 +498,6 @@ PAGE_HTML = f"""<!DOCTYPE html>
           <a href="/" class="seed-logo-brand">Auravie</a>
           <div class="seed-nav-menu">
             <a href="/products" class="active">Shop</a>
-            <a href="/science">Science</a>
-            <a href="/daily-synbiotic">Learn</a>
           </div>
         </div>
         <div class="seed-nav-right">

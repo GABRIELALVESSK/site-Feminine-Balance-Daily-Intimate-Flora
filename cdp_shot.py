@@ -38,6 +38,7 @@ async def main():
                         return msg
 
             await send('Page.enable')
+            await send('Runtime.enable')
             await send('Emulation.setDeviceMetricsOverride', {
                 'width': WIDTH, 'height': HEIGHT,
                 'deviceScaleFactor': 1, 'mobile': MOBILE
@@ -47,7 +48,12 @@ async def main():
                     'userAgent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
                 })
             await send('Page.navigate', {'url': URL})
-            await asyncio.sleep(5)
+            await asyncio.sleep(4)
+            for y in range(0, 9000, 800):
+                await send('Runtime.evaluate', {'expression': f'window.scrollTo(0, {y})'})
+                await asyncio.sleep(0.12)
+            await send('Runtime.evaluate', {'expression': 'window.scrollTo(0, 0)'})
+            await asyncio.sleep(0.8)
             shot = await send('Page.captureScreenshot', {'format': 'png', 'captureBeyondViewport': True})
             data = shot['result']['data']
             with open(OUT, 'wb') as f:

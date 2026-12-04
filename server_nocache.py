@@ -65,11 +65,29 @@ def resolve_sku(merch_id='', line_id=''):
     by_sku, by_variant_id = get_catalog()
     if merch_id and merch_id in by_variant_id:
         return by_variant_id[merch_id]['sku']
+    if merch_id and merch_id.startswith('gid://shopify/ProductVariant/'):
+        raw_v = merch_id.replace('gid://shopify/ProductVariant/', '', 1)
+        if raw_v in by_sku:
+            return raw_v
     if line_id and line_id.startswith('gid://shopify/CartLine/'):
-        return line_id.replace('gid://shopify/CartLine/', '', 1)
+        raw_l = line_id.replace('gid://shopify/CartLine/', '', 1)
+        if raw_l in by_sku or raw_l:
+            return raw_l
+    if line_id and line_id.startswith('optimistic-'):
+        m = re.match(r'^optimistic-(?:gift-)?(.+)-\d+$', line_id)
+        if m:
+            return m.group(1)
     if merch_id and merch_id in by_sku:
         return merch_id
     return None
+
+
+def get_srp_discount_pct(sku):
+    if sku in ('syn-wk-3mo', 'syn-rf-3mo'):
+        return 10
+    if sku in ('syn-wk-6mo', 'syn-rf-6mo'):
+        return 15
+    return 0
 
 
 def get_discount_pct(code):
@@ -94,23 +112,39 @@ def build_full_shopify_cart(items):
     lines_nodes = []
     total_qty = 0
     subtotal = 0.0
+    lines_total = 0.0
 
     for sku, qty in items.items():
         if qty <= 0:
+            continue
+        if sku == "travel-vial" or "52451570155809" in str(sku):
             continue
         p = by_sku.get(sku, {
             "variantId": f"gid://shopify/ProductVariant/{sku}",
             "productId": f"gid://shopify/Product/{sku}",
             "title": "Feminine Balance® Daily Intimate Flora" if "syn" in sku else sku,
-            "price": 49.99,
+            "price": 149.97 if "3mo" in sku else (299.94 if "6mo" in sku else 49.99),
             "sku": sku,
             "image": "/sustain_refill_pouch.jpg",
             "sellingPlanId": None
         })
         item_price = p.get("price", 49.99)
-        line_subtotal = item_price * qty
+        line_subtotal = round(item_price * qty, 2)
+        srp_pct = get_srp_discount_pct(sku)
+        srp_disc = round(line_subtotal * (srp_pct / 100.0), 2) if srp_pct > 0 else 0.0
+        line_total = max(0.0, round(line_subtotal - srp_disc, 2))
         total_qty += qty
         subtotal += line_subtotal
+        lines_total += line_total
+
+        line_disc_allocs = []
+        if srp_disc > 0:
+            line_disc_allocs.append({
+                "__typename": "CartAutomaticDiscountAllocation",
+                "title": f"{srp_pct}% OFF SRP",
+                "discountedAmount": {"amount": f"{srp_disc:.2f}", "currencyCode": "USD"},
+                "discountApplication": {"value": {"percentage": srp_pct}}
+            })
 
         node = {
             "id": f"gid://shopify/CartLine/{sku}",
@@ -120,7 +154,7 @@ def build_full_shopify_cart(items):
                 "id": p["variantId"],
                 "sku": sku,
                 "title": p["title"],
-                "compareAtPrice": None,
+                "compareAtPrice": {"amount": f"{item_price:.2f}", "currencyCode": "USD"} if srp_disc > 0 else None,
                 "image": {
                     "altText": p["title"],
                     "url": p["image"],
@@ -134,17 +168,17 @@ def build_full_shopify_cart(items):
             },
             "estimatedCost": {
                 "subtotalAmount": {"amount": f"{line_subtotal:.2f}", "currencyCode": "USD"},
-                "totalAmount": {"amount": f"{line_subtotal:.2f}", "currencyCode": "USD"}
+                "totalAmount": {"amount": f"{line_total:.2f}", "currencyCode": "USD"}
             },
-            "discountAllocations": []
+            "discountAllocations": line_disc_allocs
         }
         if p.get("sellingPlanId"):
             node["sellingPlan"] = {"id": p["sellingPlanId"]}
         lines_nodes.append(node)
 
     discount_pct = get_discount_pct(active_discount) if total_qty > 0 else 0
-    discount_amount = round(subtotal * (discount_pct / 100.0), 2)
-    total = max(0.0, subtotal - discount_amount)
+    discount_amount = round(lines_total * (discount_pct / 100.0), 2)
+    total = max(0.0, round(lines_total - discount_amount, 2))
 
     discount_allocs = []
     discount_codes = []
@@ -159,7 +193,7 @@ def build_full_shopify_cart(items):
     cart_id = "gid://shopify/Cart/c1-auravie-cart-123"
     full_cart = {
         "id": cart_id,
-        "checkoutUrl": "/checkout",
+        "checkoutUrl": f"http://localhost:{PORT}/checkout",
         "totalQuantity": total_qty,
         "cost": {
             "subtotalAmount": {"amount": f"{subtotal:.2f}", "currencyCode": "USD"},
@@ -237,6 +271,20 @@ def render_checkout_page(items):
         <span>Total</span><span>${total} USD</span>
       </div>
     </div>
+    <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#162e25;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v10"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 1.5 2.5 2 2.5 2s2.5.5 2.5 2a2.5 2.5 0 0 1-5 0"/></svg>
+        <span>30-day money-back guarantee</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4m0-4l-4 4"/></svg>
+        <span>Cancel anytime, no strings attached</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>Free US shipping included on every order</span>
+      </div>
+    </div>
     <div style="margin-top:20px;padding:12px 16px;background:#f2f5f3;border-radius:8px;font-size:13px;color:#2c4a3e;">
       <strong>Shopify Permalink:</strong> <code>{permalink}</code>
     </div>
@@ -299,8 +347,13 @@ class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         qs = urllib.parse.parse_qs(url_parts.query)
 
         if path == '/checkout':
-            self.send_html(render_checkout_page(active_cart))
-            return
+            try:
+                with open('checkout.html', 'r', encoding='utf-8') as f:
+                    self.send_html(f.read())
+                return
+            except Exception:
+                self.send_html(render_checkout_page(active_cart))
+                return
 
         if path in ('/api/cart', '/api/cart/getCart'):
             cart_resp = build_full_shopify_cart(active_cart)
@@ -379,8 +432,11 @@ class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                 active_discount = discount_codes[0]
             lines = req_data.get('lines', [])
             for line in lines:
+                attrs = line.get('attributes') or []
+                if any(isinstance(a, dict) and a.get('key') == '_isGiftWithPurchase' for a in attrs):
+                    continue
                 sku = resolve_sku(line.get('merchandiseId', ''), line.get('id', ''))
-                if not sku:
+                if not sku or sku == 'travel-vial':
                     continue
                 qty = int(line.get('quantity', 1))
                 if qty > 0:
@@ -392,8 +448,11 @@ class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         if path == '/api/cart/addCartLines':
             lines = req_data.get('lines', [])
             for line in lines:
+                attrs = line.get('attributes') or []
+                if any(isinstance(a, dict) and a.get('key') == '_isGiftWithPurchase' for a in attrs):
+                    continue
                 sku = resolve_sku(line.get('merchandiseId', ''), line.get('id', ''))
-                if not sku:
+                if not sku or sku == 'travel-vial':
                     continue
                 qty = int(line.get('quantity', 1))
                 if qty > 0:
@@ -404,7 +463,11 @@ class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
         if path == '/api/cart/updateCart':
             lines = req_data.get('lines', [])
+            syn_family = {'syn-wk', 'syn-wk-3mo', 'syn-wk-6mo', 'syn-wk-otp', 'syn-wk-onetime'}
             for line in lines:
+                attrs = line.get('attributes') or []
+                if any(isinstance(a, dict) and a.get('key') == '_isGiftWithPurchase' for a in attrs):
+                    continue
                 old_sku = resolve_sku('', line.get('id', ''))
                 new_sku = resolve_sku(line.get('merchandiseId', ''), '')
                 target_sku = new_sku or old_sku
@@ -413,6 +476,10 @@ class NoCacheHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                 if old_sku and new_sku and old_sku != new_sku:
                     active_cart.pop(old_sku, None)
                 qty = int(line.get('quantity', 0))
+                if target_sku in syn_family and qty > 0:
+                    for s in list(active_cart.keys()):
+                        if s in syn_family and s != target_sku:
+                            active_cart.pop(s, None)
                 if qty <= 0:
                     active_cart.pop(target_sku, None)
                 else:
@@ -444,5 +511,5 @@ class ThreadingServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
 if __name__ == '__main__':
     os.chdir('C:/Users/Gabriel/seed-clone')
     httpd = ThreadingServer(('0.0.0.0', PORT), NoCacheHTTPRequestHandler)
-    print(f'Threaded server running without cache on port {PORT}')
+    print(f'Threaded server running without cache on port {PORT}', flush=True)
     httpd.serve_forever()

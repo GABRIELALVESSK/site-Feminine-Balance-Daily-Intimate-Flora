@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Auravie • Feminine Balance®</title>
+  <link rel="icon" type="image/svg+xml" href="/auravie-favicon.svg" />
+  <style>
+    :root {
+      --bg-left: #fcfcf7;
+      --bg-right: #f4f3eb;
+      --border: #e3e3da;
+      --input-border: #d9d9cf;
+      --ink: #162e25;
+      --muted: #66706b;
+      --accent: #162e25;
+      --green-tint: #eef3ec;
+      --shop-purple: #5a31f4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg-left);
+      color: var(--ink);
+      font-family: 'Seed Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ink); }
+
+    /* Top Header */
+    .ck-header {
+      width: 100%;
+      background: var(--bg-left);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .ck-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .ck-logo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink);
+      margin-left: 4px;
+      margin-top: 1px;
+    }
+    .ck-back {
+      position: absolute;
+      left: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ck-back:hover { color: var(--ink); }
+
+    /* Main Split Layout */
+    .ck-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      min-height: calc(100vh - 61px);
+    }
+    .ck-left {
+      background: var(--bg-left);
+      padding: 36px 56px 56px 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .ck-left-inner {
+      width: 100%;
+      max-width: 540px;
+    }
+    .ck-right {
+      background: var(--bg-right);
+      border-left: 1px solid var(--border);
+      padding: 36px 24px 56px 48px;
+    }
+    .ck-right-inner {
+      width: 100%;
+      max-width: 420px;
+      position: sticky;
+      top: 32px;
+    }
+
+    /* Express Checkout */
+    .ck-express-label {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .ck-express-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ck-btn-shop {
+      height: 46px;
+      border: none;
+      border-radius: 999px;
+      background: var(--shop-purple);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s;
+    }
+    .ck-btn-gpay {
+      height: 46px;
+      border: none;
+      border-radius: 999px;
+      background: #000;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .ck-btn-shop:hover, .ck-btn-gpay:hover { opacity: 0.9; }
+    .ck-express-note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .ck-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 11px;
+      margin: 20px 0 24px;
+    }
+    .ck-divider::before, .ck-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Sections & Inputs */
+    .ck-section { margin-bottom: 28px; }
+    .ck-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .ck-sec-title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .ck-sec-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+    .ck-signin {
+      font-size: 13px;
+      color: var(--ink);
+      text-decoration: underline;
+    }
+    .ck-field-row {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ck-field-row.cols-2 { grid-template-columns: 1fr 1fr; }
+    .ck-field-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .ck-input-wrap { position: relative; }
+    .ck-input, .ck-select {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .ck-input:focus, .ck-select:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+    .ck-input::placeholder { color: #8c948f; }
+    .ck-select-labeled {
+      padding-top: 16px;
+      padding-bottom: 4px;
+      height: 50px;
+    }
+    .ck-float-label {
+      position: absolute;
+      top: 6px;
+      left: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .ck-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    .ck-check input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #b7bdb9;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+      margin-top: 1px;
+    }
+    .ck-check input[type="checkbox"]:checked {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .ck-check input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 4px;
+      height: 8px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    /* Shipping Box */
+    .ck-ship-box {
+      background: var(--bg-right);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .ck-ship-free {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Payment Cards */
+    .ck-pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .ck-pay-tab {
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .ck-pay-tab.active {
+      border: 1.5px solid var(--ink);
+      background: var(--green-tint);
+      font-weight: 500;
+    }
+    .ck-card-fields {
+      background: #f8f8f3;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Save Info Box */
+    .ck-save-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      margin: 12px 0 18px;
+    }
+    .ck-save-title { font-size: 13.5px; font-weight: 500; margin-bottom: 3px; }
+    .ck-save-sub { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .ck-not-now {
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    /* Legal + Pay Now */
+    .ck-legal {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .ck-pay-btn {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fcfcf7;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 18px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .ck-pay-btn:hover { opacity: 0.92; }
+    .ck-pay-btn:disabled {
+      background: #ecece3;
+      color: #8c948f;
+      cursor: not-allowed;
+    }
+    .ck-footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      gap: 16px;
+    }
+
+    /* Right Column: Order Summary */
+    .ck-items { display: flex; flex-direction: column; gap: 16px; margin-bottom: 22px; }
+    .ck-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ck-thumb-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    .ck-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .ck-qty-badge {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ck-item-info { flex: 1; min-width: 0; }
+    .ck-item-title { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .ck-item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ck-item-prices { text-align: right; }
+    .ck-item-price { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .ck-item-compare {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-top: 2px;
+    }
+
+    /* Discount Input */
+    .ck-disc-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .ck-disc-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .ck-disc-input:focus { border-color: var(--ink); }
+    .ck-disc-btn {
+      height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: #ecece3;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ck-disc-btn:hover { background: #e1e1d6; }
+    .ck-disc-msg {
+      font-size: 12px;
+      color: #1c5c39;
+      margin-top: -14px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* Totals */
+    .ck-totals {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ck-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .ck-row.discount { color: #1c5c39; font-weight: 500; }
+    .ck-row.total {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .ck-usd {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    /* Trust Badges */
+    .ck-trust {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ck-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .ck-trust-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    /* Plan Switcher inside Summary */
+    .ck-plan-switch {
+      margin-bottom: 18px;
+      background: #ebeae0;
+      padding: 4px;
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+    }
+    .ck-plan-opt {
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .ck-plan-opt.active {
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .ck-plan-badge {
+      display: inline-block;
+      background: #d8f28e;
+      color: #162e25;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 3px;
+    }
+
+    @media (max-width: 920px) {
+      .ck-main { grid-template-columns: 1fr; }
+      .ck-right { order: -1; border-left: none; border-bottom: 1px solid var(--border); padding: 24px 20px; }
+      .ck-right-inner { max-width: none; position: static; }
+      .ck-left { padding: 24px 20px 44px; justify-content: center; }
+      .ck-back { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ck-header">
+    <a class="ck-back" href="/">&larr; Return to store</a>
+    <a class="ck-logo" href="/">Auravie<span class="ck-logo-dot"></span></a>
+  </header>
+
+  <main class="ck-main">
+    <!-- Left: Checkout Form -->
+    <section class="ck-left">
+      <div class="ck-left-inner">
+        <div class="ck-express-label">Express checkout</div>
+        <div class="ck-express-grid">
+          <button type="button" class="ck-btn-shop" id="ck-express-shop">shop</button>
+          <button type="button" class="ck-btn-gpay" id="ck-express-gpay">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Pay
+          </button>
+        </div>
+        <p class="ck-express-note">
+          By continuing with your payment, you agree to the future charges listed on this page and the cancellation policy. You also agree to receive news and offers from Auravie and may unsubscribe at any time.
+        </p>
+
+        <div class="ck-divider">OR</div>
+
+        <form id="ck-form">
+          <!-- Contact -->
+          <div class="ck-section">
+            <div class="ck-sec-head">
+              <h2 class="ck-sec-title">Contact</h2>
+              <a class="ck-signin" href="/account/login">Sign in</a>
+            </div>
+            <div class="ck-field-row">
+              <input class="ck-input" type="email" id="ck-email" placeholder="Email" required />
+            </div>
+          </div>
+
+          <!-- Delivery -->
+          <div class="ck-section">
+            <div class="ck-sec-head">
+              <h2 class="ck-sec-title">Delivery</h2>
+            </div>
+            <div class="ck-field-row">
+              <div class="ck-input-wrap">
+                <span class="ck-float-label">Country/Region</span>
+                <select class="ck-select ck-select-labeled" id="ck-country">
+                  <option value="US" selected>United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="AU">Australia</option>
+                  <option value="BR">Brazil</option>
+                  <option value="EU">European Union</option>
+                </select>
+              </div>
+            </div>
+            <div class="ck-field-row cols-2">
+              <input class="ck-input" type="text" id="ck-first" placeholder="First name" required />
+              <input class="ck-input" type="text" id="ck-last" placeholder="Last name" required />
+            </div>
+            <div class="ck-field-row">
+              <input class="ck-input" type="text" id="ck-address" placeholder="Address" required />
+            </div>
+            <div class="ck-field-row">
+              <input class="ck-input" type="text" id="ck-apt" placeholder="Apartment, suite, etc. (optional)" />
+            </div>
+            <div class="ck-field-row cols-3">
+              <input class="ck-input" type="text" id="ck-city" placeholder="City" required />
+              <input class="ck-input" type="text" id="ck-state" placeholder="State" required />
+              <input class="ck-input" type="text" id="ck-zip" placeholder="ZIP code" required />
+            </div>
+            <div class="ck-field-row">
+              <input class="ck-input" type="tel" id="ck-phone" placeholder="Phone" />
+            </div>
+            <label class="ck-check">
+              <input type="checkbox" id="ck-sms" />
+              <span>Text me with news and offers</span>
+            </label>
+          </div>
+
+          <!-- Shipping method -->
+          <div class="ck-section">
+            <div class="ck-sec-head">
+              <h2 class="ck-sec-title">Shipping method</h2>
+            </div>
+            <div class="ck-ship-box">
+              <span>Free worldwide shipping (Tracked Express)</span>
+              <span class="ck-ship-free">FREE</span>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="ck-section">
+            <div class="ck-sec-head">
+              <h2 class="ck-sec-title">Payment</h2>
+            </div>
+            <p class="ck-sec-sub">All transactions are secure and encrypted.</p>
+
+            <div class="ck-pay-tabs">
+              <button type="button" class="ck-pay-tab active" data-pay="card">
+                <svg width="24" height="18" viewBox="0 0 24 18" fill="none"><rect x="1" y="1" width="22" height="16" rx="3" stroke="#162e25" stroke-width="1.5"/><rect x="1" y="5" width="22" height="3" fill="#162e25"/></svg>
+                <span>Credit card</span>
+              </button>
+              <button type="button" class="ck-pay-tab" data-pay="paypal">
+                <span style="font-weight:700;color:#003087;font-size:14px;">Pay<span style="color:#0079c1;">Pal</span></span>
+                <span>PayPal</span>
+              </button>
+            </div>
+
+            <div class="ck-card-fields" id="ck-card-panel">
+              <div class="ck-field-row">
+                <input class="ck-input" type="text" placeholder="Card number" inputmode="numeric" />
+              </div>
+              <div class="ck-field-row cols-2">
+                <input class="ck-input" type="text" placeholder="Expiration date (MM / YY)" />
+                <input class="ck-input" type="text" placeholder="Security code" inputmode="numeric" />
+              </div>
+              <div class="ck-field-row" style="margin-bottom:0;">
+                <input class="ck-input" type="text" placeholder="Name on card" />
+              </div>
+            </div>
+
+            <label class="ck-check">
+              <input type="checkbox" checked />
+              <span>Use shipping address as billing address</span>
+            </label>
+          </div>
+
+          <!-- Save info -->
+          <div class="ck-save-box">
+            <div>
+              <div class="ck-save-title">Save my information for a faster checkout</div>
+              <div class="ck-save-sub">By paying, you agree to save your details securely for faster future orders.</div>
+            </div>
+            <button type="button" class="ck-not-now" onclick="this.closest('.ck-save-box').style.display='none'">Not now</button>
+          </div>
+
+          <p class="ck-legal">
+            By clicking "Pay now," you confirm your order details and agree to the total listed on this page. You can modify or cancel your order anytime by contacting Auravie support.
+          </p>
+
+          <label class="ck-check">
+            <input type="checkbox" id="ck-agree" checked />
+            <span>I agree to the <a href="#">Terms of service</a> and <a href="#">Privacy policy</a> and to receive news and offers from Auravie; I can unsubscribe from emails at any time.</span>
+          </label>
+
+          <button type="submit" class="ck-pay-btn" id="ck-pay-btn">Pay now</button>
+        </form>
+
+        <div class="ck-footer">
+          <a href="#">Terms and policies</a>
+          <a href="#">Refund policy</a>
+          <a href="#">Privacy policy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Order Summary -->
+    <aside class="ck-right">
+      <div class="ck-right-inner">
+        <div class="ck-plan-switch" id="ck-plan-switch">
+          <button type="button" class="ck-plan-opt" data-sku="syn-wk">1 Month</button>
+          <button type="button" class="ck-plan-opt" data-sku="syn-wk-3mo">3 Month<span class="ck-plan-badge">Save</span></button>
+          <button type="button" class="ck-plan-opt" data-sku="syn-wk-6mo">6 Month<span class="ck-plan-badge">Best</span></button>
+        </div>
+
+        <div class="ck-items" id="ck-items"></div>
+
+        <div class="ck-disc-form">
+          <input type="text" class="ck-disc-input" id="ck-disc-input" placeholder="Discount code or gift card" />
+          <button type="button" class="ck-disc-btn" id="ck-disc-apply">Apply</button>
+        </div>
+        <div class="ck-disc-msg" id="ck-disc-msg"></div>
+
+        <div class="ck-totals">
+          <div class="ck-row">
+            <span id="ck-sub-label">Subtotal · 1 item</span>
+            <span id="ck-sub-val">$69.99</span>
+          </div>
+          <div class="ck-row discount" id="ck-disc-row" style="display:none;">
+            <span id="ck-disc-label">Discounts</span>
+            <span id="ck-disc-val">-$0.00</span>
+          </div>
+          <div class="ck-row">
+            <span>Shipping</span>
+            <span style="font-weight:500;">FREE</span>
+          </div>
+          <div class="ck-row total">
+            <span>Total</span>
+            <span><span class="ck-usd">USD</span><span id="ck-total-val">$69.99</span></span>
+          </div>
+        </div>
+
+        <div class="ck-trust">
+          <div class="ck-trust-item">
+            <svg class="ck-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>30-day money-back guarantee</span>
+          </div>
+          <div class="ck-trust-item">
+            <svg class="ck-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+            <span>Cancel anytime, no strings attached</span>
+          </div>
+          <div class="ck-trust-item">
+            <svg class="ck-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+            <span>Free worldwide shipping included on every order</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      var cfg = window.__SHOPIFY_THEME_CONFIG__ || {};
+      var liveProd = cfg.product || null;
+      var liveVars = (liveProd && Array.isArray(liveProd.variants)) ? liveProd.variants : [];
+      var assetBase = cfg.assetBase || "/";
+      var defaultImg = (liveProd && liveProd.featuredImage) || (assetBase.endsWith("/") ? assetBase + "sustain_refill_pouch.jpg" : "/sustain_refill_pouch.jpg");
+
+      function getVariantForSku(sku) {
+        var basePrice = (liveVars[0] && typeof liveVars[0].price === "number") ? (liveVars[0].price / 100) : 69.99;
+        var v = null;
+        if (sku === "syn-wk-3mo") v = liveVars[1] || liveVars[0] || null;
+        else if (sku === "syn-wk-6mo") v = liveVars[2] || liveVars[1] || liveVars[0] || null;
+        else v = liveVars[0] || null;
+
+        var fallbackPrice = sku === "syn-wk-6mo" ? 109.99 : (sku === "syn-wk-3mo" ? 89.99 : 69.99);
+        var price = v && typeof v.price === "number" ? Number((v.price / 100).toFixed(2)) : fallbackPrice;
+        var compare = v && typeof v.compare_at_price === "number" && v.compare_at_price > v.price
+          ? Number((v.compare_at_price / 100).toFixed(2))
+          : null;
+        if (!compare) {
+          var mult = sku === "syn-wk-6mo" ? 3 : (sku === "syn-wk-3mo" ? 2 : 1);
+          if (mult > 1 && basePrice * mult > price) compare = Number((basePrice * mult).toFixed(2));
+        }
+        var label = sku === "syn-wk-6mo" ? "3 Pouches · 90-day supply" : (sku === "syn-wk-3mo" ? "2 Pouches · 60-day supply" : "1 Pouch · 30-day supply");
+        return {
+          sku: sku,
+          id: v ? String(v.id) : "",
+          title: (liveProd && liveProd.title) || "Feminine Balance® Daily Intimate Flora",
+          sub: (v && v.title && v.title !== "Default Title") ? v.title : label,
+          price: price,
+          compare: compare,
+          img: defaultImg
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem("_auravie_shadow_cart_v2");
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.items && Object.keys(parsed.items).length > 0) return parsed;
+          }
+        } catch (e) {}
+        return { items: { "syn-wk-3mo": 1 }, discountCode: null };
+      }
+
+      function saveState(st) {
+        try { localStorage.setItem("_auravie_shadow_cart_v2", JSON.stringify(st)); } catch (e) {}
+      }
+
+      function getCodePct(code) {
+        if (!code) return 0;
+        var c = String(code).toUpperCase();
+        if (c.indexOf("25") !== -1) return 25;
+        if (c.indexOf("20") !== -1) return 20;
+        if (c.indexOf("15") !== -1) return 15;
+        return 10;
+      }
+
+      var state = loadState();
+
+      function render() {
+        var itemsEl = document.getElementById("ck-items");
+        var skus = Object.keys(state.items || {}).filter(function (k) { return Number(state.items[k]) > 0 && k !== "travel-vial"; });
+        if (skus.length === 0) {
+          state.items = { "syn-wk": 1 };
+          skus = ["syn-wk"];
+        }
+        var activeSku = skus[0];
+        document.querySelectorAll(".ck-plan-opt").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-sku") === activeSku);
+        });
+
+        var totalQty = 0;
+        var compareSum = 0;
+        var netSum = 0;
+        var html = "";
+        skus.forEach(function (sku) {
+          var qty = Number(state.items[sku] || 1);
+          var v = getVariantForSku(sku);
+          totalQty += qty;
+          var linePrice = v.price * qty;
+          var lineCompare = (v.compare && v.compare > v.price ? v.compare : v.price) * qty;
+          netSum += linePrice;
+          compareSum += lineCompare;
+          html +=
+            '<div class="ck-item">' +
+              '<div class="ck-thumb-wrap">' +
+                '<img class="ck-thumb" src="' + v.img + '" alt="' + v.title + '" />' +
+                '<span class="ck-qty-badge">' + qty + '</span>' +
+              '</div>' +
+              '<div class="ck-item-info">' +
+                '<div class="ck-item-title">' + v.title + '</div>' +
+                '<div class="ck-item-sub">' + v.sub + '</div>' +
+              '</div>' +
+              '<div class="ck-item-prices">' +
+                '<div class="ck-item-price">$' + linePrice.toFixed(2) + '</div>' +
+                (lineCompare > linePrice ? '<div class="ck-item-compare">$' + lineCompare.toFixed(2) + '</div>' : '') +
+              '</div>' +
+            '</div>';
+        });
+        itemsEl.innerHTML = html;
+
+        var bundleSavings = Math.max(0, Number((compareSum - netSum).toFixed(2)));
+        var codePct = state.discountCode ? getCodePct(state.discountCode) : 0;
+        var codeDisc = codePct > 0 ? Number((netSum * (codePct / 100)).toFixed(2)) : 0;
+        var totalDisc = Number((bundleSavings + codeDisc).toFixed(2));
+        var finalTotal = Math.max(0, Number((netSum - codeDisc).toFixed(2)));
+
+        document.getElementById("ck-sub-label").textContent = "Subtotal · " + totalQty + (totalQty === 1 ? " item" : " items");
+        document.getElementById("ck-sub-val").textContent = "$" + compareSum.toFixed(2);
+        var discRow = document.getElementById("ck-disc-row");
+        if (totalDisc > 0) {
+          discRow.style.display = "flex";
+          document.getElementById("ck-disc-label").textContent = state.discountCode ? ("Discounts (" + state.discountCode.toUpperCase() + ")") : "Discounts";
+          document.getElementById("ck-disc-val").textContent = "-$" + totalDisc.toFixed(2);
+        } else {
+          discRow.style.display = "none";
+        }
+        document.getElementById("ck-total-val").textContent = "$" + finalTotal.toFixed(2);
+      }
+
+      // Plan Switcher
+      document.querySelectorAll(".ck-plan-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sku = btn.getAttribute("data-sku");
+          state.items = {};
+          state.items[sku] = 1;
+          saveState(state);
+          render();
+        });
+      });
+
+      // Discount Code Apply
+      document.getElementById("ck-disc-apply").addEventListener("click", function () {
+        var inp = document.getElementById("ck-disc-input");
+        var code = (inp.value || "").trim().toUpperCase();
+        var msg = document.getElementById("ck-disc-msg");
+        if (!code) {
+          state.discountCode = null;
+          msg.style.display = "none";
+        } else {
+          state.discountCode = code;
+          msg.textContent = "Discount code " + code + " (" + getCodePct(code) + "% off) applied!";
+          msg.style.display = "block";
+        }
+        saveState(state);
+        render();
+      });
+
+      // Payment method tabs
+      document.querySelectorAll(".ck-pay-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".ck-pay-tab").forEach(function (t) { t.classList.remove("active"); });
+          tab.classList.add("active");
+          document.getElementById("ck-card-panel").style.display = tab.getAttribute("data-pay") === "card" ? "block" : "none";
+        });
+      });
+
+      // Agree checkbox toggles Pay now button
+      var agreeEl = document.getElementById("ck-agree");
+      var payBtn = document.getElementById("ck-pay-btn");
+      agreeEl.addEventListener("change", function () {
+        payBtn.disabled = !agreeEl.checked;
+      });
+
+      async function proceedToShopifyPayment() {
+        var btn = document.getElementById("ck-pay-btn");
+        if (btn) { btn.disabled = true; btn.textContent = "Processing..."; }
+        var itemsToAdd = [];
+        Object.keys(state.items || {}).forEach(function (sku) {
+          var q = Number(state.items[sku] || 0);
+          if (q <= 0) return;
+          var v = getVariantForSku(sku);
+          if (v.id) itemsToAdd.push({ id: Number(v.id), quantity: q });
+        });
+
+        if (window.Shopify && !window.Shopify.designMode && itemsToAdd.length > 0) {
+          try {
+            await fetch("/cart/clear.js", { method: "POST", credentials: "same-origin" });
+            var addRes = await fetch("/cart/add.js", {
+              method: "POST",
+              credentials: "same-origin",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ items: itemsToAdd })
+            });
+            if (!addRes.ok) {
+              // Fallback: fetch live /products.json for premium-feminine-balance-gummies
+              var pRes = await fetch("/products.json?limit=20", { credentials: "same-origin" });
+              if (pRes.ok) {
+                var pData = await pRes.json();
+                var prods = pData.products || [];
+                var prod = prods.find(function (x) { return x && x.handle === "premium-feminine-balance-gummies"; }) || prods[0];
+                if (prod && prod.variants && prod.variants.length > 0) {
+                  var firstSku = Object.keys(state.items || {})[0] || "syn-wk";
+                  var idx = firstSku === "syn-wk-6mo" ? 2 : (firstSku === "syn-wk-3mo" ? 1 : 0);
+                  var chosen = prod.variants[idx] || prod.variants[0];
+                  if (!chosen.available) {
+                    if (btn) { btn.disabled = false; btn.textContent = "Pay now"; }
+                    alert("A variante \"" + chosen.title + "\" está marcada como ESGOTADA (available: false) no painel da Shopify. Desative 'Estoque rastreado' ou adicione estoque nessa variante.");
+                    return;
+                  }
+                  await fetch("/cart/add.js", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ items: [{ id: Number(chosen.id), quantity: itemsToAdd[0].quantity }] })
+                  });
+                }
+              }
+            }
+
+            // Redirect cleanly to native Shopify Checkout (/checkouts/cn/...) which processes/approves/declines payment
+            var checkoutTarget = state.discountCode
+              ? ("/checkout?discount=" + encodeURIComponent(state.discountCode))
+              : "/checkout";
+            window.location.href = checkoutTarget;
+            return;
+          } catch (err) {
+            window.location.href = "/checkout";
+            return;
+          }
+        }
+        if (btn) { btn.disabled = false; btn.textContent = "Pay now"; }
+        alert("Order summary confirmed! Total: " + document.getElementById("ck-total-val").textContent + " USD.");
+      }
+
+      document.getElementById("ck-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        proceedToShopifyPayment();
+      });
+      document.getElementById("ck-express-shop").addEventListener("click", proceedToShopifyPayment);
+      document.getElementById("ck-express-gpay").addEventListener("click", proceedToShopifyPayment);
+
+      render();
+    })();
+  </script>
+</body>
+</html>

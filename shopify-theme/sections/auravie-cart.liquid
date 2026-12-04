@@ -1,0 +1,53 @@
+<div style="min-height:80vh;background:#fcfcf7;color:#162e25;padding:100px 20px 80px;font-family:'Seed Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="max-width:680px;margin:0 auto;background:#f4f3eb;border:1px solid #e3e3da;border-radius:16px;padding:32px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;border-bottom:1px solid #e3e3da;padding-bottom:16px;">
+      <h1 style="margin:0;font-size:26px;font-weight:500;">Your Cart</h1>
+      <a href="/products/premium-feminine-balance-gummies" style="color:#162e25;text-decoration:underline;font-size:14px;">&larr; Continue Shopping</a>
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <form action="/cart" method="post" novalidate>
+        {% for item in cart.items %}
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #e3e3da;">
+            {% if item.image %}
+              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e3e3da;background:#fff;" />
+            {% endif %}
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:16px;">{{ item.product.title }}</div>
+              {% unless item.product.has_only_default_variant %}
+                <div style="font-size:13px;color:#555;margin-top:2px;">{{ item.variant.title }}</div>
+              {% endunless %}
+              <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity" style="width:64px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;text-align:center;background:#fff;" />
+                <a href="/cart/change?line={{ forloop.index }}&quantity=0" style="font-size:12px;color:#666;text-decoration:underline;">Remove</a>
+              </div>
+            </div>
+            <div style="font-weight:600;font-size:16px;">{{ item.final_line_price | money }}</div>
+          </div>
+        {% endfor %}
+
+        <div style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:600;">
+          <span>Total</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="submit" name="update" style="flex:1;min-width:150px;padding:14px 20px;border-radius:999px;border:1px solid #162e25;background:#fff;color:#162e25;font-weight:600;cursor:pointer;">Update Cart</button>
+          <a href="/checkout" style="flex:2;min-width:220px;padding:14px 24px;border-radius:999px;border:none;background:#162e25;color:#fff;font-weight:600;text-align:center;text-decoration:none;display:inline-block;">Proceed to Checkout</a>
+        </div>
+      </form>
+    {% else %}
+      <div style="text-align:center;padding:48px 16px;">
+        <p style="font-size:16px;color:#555;margin-bottom:24px;">Your cart is currently empty.</p>
+        <a href="/products/premium-feminine-balance-gummies" style="display:inline-block;background:#162e25;color:#fff;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;">Shop Feminine Balance®</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Auravie Cart",
+  "settings": []
+}
+{% endschema %}

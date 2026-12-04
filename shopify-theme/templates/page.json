@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "auravie-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

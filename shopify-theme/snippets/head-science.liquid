@@ -1,0 +1,452 @@
+
+  
+  
+  
+  <meta name="description" content="Discover the clinical science, biofermentation, strain taxonomy, and bio-shield delivery behind AURAVIE Feminine Balance®." />
+  <link rel="preload" href="{{ 'SeedSans-Light-subset.woff2' | asset_url }}" as="font" crossorigin="anonymous" />
+  <link rel="preload" href="{{ 'SeedSans-Regular-subset.woff2' | asset_url }}" as="font" crossorigin="anonymous" />
+  <link rel="preload" href="{{ 'SeedSans-Medium-subset.woff2' | asset_url }}" as="font" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{{ '0oud8amkle5q_.css' | asset_url }}" />
+  <link rel="stylesheet" href="{{ '1xtg3qe9tm503.css' | asset_url }}" />
+
+  <style>
+    :root {
+      --color-primary-seed-green: #162E25;
+      --text-primary: #162E25;
+      --bg-cream: #FBF9F6;
+      --bg-blush: #F7EDF2;
+      --rose-accent: #B24A72;
+      --rose-deep: #6B2040;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Seed Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: #2D3330;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+
+    /* Top Sticky Navigation */
+    header.science-header {
+      position: sticky;
+      top: 0;
+      background: rgba(251, 249, 246, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(22, 46, 37, 0.08);
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-logo {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--color-primary-seed-green);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .header-logo span.dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--rose-accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    nav.header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    nav.header-nav a {
+      color: var(--color-primary-seed-green);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    nav.header-nav a:hover {
+      color: var(--rose-accent);
+    }
+    .btn-header-shop {
+      background-color: var(--color-primary-seed-green);
+      color: #fff !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: 450;
+      transition: all 0.2s;
+    }
+    .btn-header-shop:hover {
+      background-color: var(--rose-accent) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Sub-nav Secondary Bar (Like Seed's Chapter Bar) */
+    .chapters-subnav {
+      background: #fff;
+      border-bottom: 1px solid rgba(22, 46, 37, 0.08);
+      padding: 0.85rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      position: sticky;
+      top: 69px;
+      z-index: 90;
+      overflow-x: auto;
+    }
+    .chapters-subnav a {
+      color: #6C7A74;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .chapters-subnav a:hover, .chapters-subnav a.active {
+      color: var(--color-primary-seed-green);
+      border-bottom: 2px solid var(--rose-accent);
+      padding-bottom: 0.2rem;
+    }
+
+    /* Hero Section */
+    section.science-hero {
+      padding: 6rem 2rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 550;
+      color: var(--rose-accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    h1.hero-title {
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      color: var(--color-primary-seed-green);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin: 0 auto 1.75rem;
+      max-width: 960px;
+      font-weight: 350;
+    }
+    p.hero-subtitle {
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      color: #4A5450;
+      max-width: 780px;
+      margin: 0 auto 3rem;
+      line-height: 1.55;
+    }
+
+    /* Chapter Layout (1:1 with Seed.com) */
+    .chapter-section {
+      padding: 6rem 2rem;
+      max-width: 1240px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(22, 46, 37, 0.1);
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr;
+      gap: 3.5rem;
+      align-items: flex-start;
+    }
+    @media (max-width: 960px) {
+      .chapter-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+    .chapter-number {
+      font-size: 2.2rem;
+      font-weight: 350;
+      color: var(--rose-accent);
+      letter-spacing: -0.02em;
+    }
+    .chapter-heading-area h2 {
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      color: var(--color-primary-seed-green);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 1.5rem;
+      font-weight: 350;
+    }
+    .chapter-heading-area p.lead {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: #4A5450;
+    }
+    .chapter-content-box {
+      background: #fff;
+      border-radius: 2rem;
+      padding: 2.75rem;
+      border: 1px solid rgba(22, 46, 37, 0.08);
+      box-shadow: 0 10px 30px rgba(22, 46, 37, 0.03);
+    }
+    .chapter-content-box h3 {
+      font-size: 1.4rem;
+      color: var(--color-primary-seed-green);
+      margin: 0 0 1rem;
+      font-weight: 450;
+    }
+    .chapter-content-box p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #4A5450;
+      margin: 0 0 1.5rem;
+    }
+    .figure-caption {
+      font-size: 0.85rem;
+      color: #7A8782;
+      font-style: italic;
+      margin-top: 0.75rem;
+      line-height: 1.4;
+    }
+
+    /* Scientific Visual Cards */
+    .media-card-rounded {
+      border-radius: 2rem;
+      overflow: hidden;
+      border: 1px solid rgba(22, 46, 37, 0.08);
+      box-shadow: 0 15px 35px rgba(22, 46, 37, 0.06);
+      margin-bottom: 2rem;
+      background: #000;
+    }
+    .media-card-rounded img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Taxonomy Table */
+    .taxonomy-card {
+      background: var(--bg-blush);
+      border-radius: 1.5rem;
+      padding: 1.75rem 2rem;
+      margin-top: 2rem;
+      border: 1px solid rgba(178, 74, 114, 0.2);
+    }
+    .taxonomy-header {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rose-accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .taxonomy-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(178, 74, 114, 0.12);
+      font-size: 0.95rem;
+    }
+    .taxonomy-row:last-child {
+      border-bottom: none;
+    }
+    .taxonomy-row span.label {
+      color: #6C7A74;
+    }
+    .taxonomy-row span.val {
+      color: var(--color-primary-seed-green);
+      font-weight: 500;
+      font-family: monospace;
+    }
+
+    /* Advisory Board Section */
+    section.advisory-section {
+      background: #fff;
+      padding: 7rem 2rem;
+      border-top: 1px solid rgba(22, 46, 37, 0.1);
+    }
+    .advisory-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .advisory-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 5rem;
+    }
+    .advisory-header h2 {
+      font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+      color: var(--color-primary-seed-green);
+      letter-spacing: -0.03em;
+      margin: 0 0 1.25rem;
+      font-weight: 350;
+    }
+    .advisory-header p {
+      font-size: 1.15rem;
+      color: #4A5450;
+      line-height: 1.6;
+    }
+    .advisors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+    }
+    .advisor-card {
+      text-align: left;
+    }
+    .advisor-photo {
+      border-radius: 1.75rem;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background-color: var(--bg-blush);
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(22, 46, 37, 0.08);
+    }
+    .advisor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .advisor-name {
+      font-size: 1.2rem;
+      color: var(--color-primary-seed-green);
+      margin: 0 0 0.35rem;
+      font-weight: 500;
+    }
+    .advisor-role {
+      font-size: 0.85rem;
+      color: var(--rose-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .advisor-bio {
+      font-size: 0.9rem;
+      color: #6C7A74;
+      line-height: 1.5;
+    }
+
+    /* Final CTA */
+    section.science-cta {
+      background: #162E25;
+      color: #fff;
+      padding: 7rem 2rem;
+      text-align: center;
+    }
+    section.science-cta h2 {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 1.25rem;
+      font-weight: 350;
+      color: #fff;
+    }
+    section.science-cta p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 680px;
+      margin: 0 auto 2.75rem;
+      line-height: 1.6;
+    }
+    .btn-large-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #B24A72 0%, #8C244E 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 1.2rem 3.2rem;
+      border-radius: 3rem;
+      font-size: 1.15rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(178, 74, 114, 0.4);
+      transition: all 0.25s ease;
+    }
+    .btn-large-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(178, 74, 114, 0.55);
+    }
+
+    /* Footer Cleaned */
+    footer.science-footer {
+      background-color: #0F201A;
+      color: #fff;
+      padding: 4.5rem 2rem 3rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 3.5rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-brand {
+      max-width: 380px;
+    }
+    .footer-brand .logo {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .footer-brand .logo span.dot {
+      width: 7px;
+      height: 7px;
+      background: var(--rose-accent);
+      border-radius: 50%;
+    }
+    .footer-brand p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .footer-links-group {
+      display: flex;
+      gap: 4.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-col h4 {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin: 0 0 1.25rem;
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-col li {
+      margin-bottom: 0.75rem;
+    }
+    .footer-col a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover {
+      color: #fff;
+    }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+  </style>
+<link rel="icon" type="image/svg+xml" href="{{ 'auravie-favicon.svg' | asset_url }}"/>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auravie • Feminine Balance® Daily Intimate Flora</title>
+  <link rel="icon" type="image/svg+xml" href="{{ 'auravie-favicon.svg' | asset_url }}" />
+  <link rel="shortcut icon" href="{{ 'auravie-favicon.svg' | asset_url }}" />
+  <link rel="apple-touch-icon" href="{{ 'auravie-favicon.svg' | asset_url }}" />
+  {{ content_for_header }}
+  {%- assign active_product = product -%}
+  {%- if active_product == blank -%}
+    {%- assign active_product = all_products['premium-feminine-balance-gummies'] -%}
+  {%- endif -%}
+  {%- if active_product == blank -%}
+    {%- assign active_product = collections.all.products.first -%}
+  {%- endif -%}
+  <script>
+    window.__SHOPIFY_ASSET_FILES__ = {"000yjdxoql6ta.js": true, "00dlj49toaik1.js": true, "00ytyr5txm8b8.js": true, "011d2ejnfjfsq.js": true, "016mq6u7n_017.css": true, "01klh08zn_68m.js": true, "01t17bcwdvqt2.js": true, "01uxz6h9oqzpw.js": true, "02rxtkjpp9c9x.js": true, "02ya72_fxmvxv.js": true, "03dkqtdcsmukt.js": true, "046_wk-c9i3t1.js": true, "04l06npi1hwyv.js": true, "04rxm52ndk_wg.js": true, "05mo6hpeh-10y.js": true, "065rpeyr52k5l.js": true, "06s0conocul-g.js": true, "06ygtqzqeoqtl.js": true, "075b1172o7rou.js": true, "07c0avqkbo0hh.js": true, "08dhdorhjd72h.js": true, "09-uwmqm9j6gi.js": true, "09a0mgg9in6ef.js": true, "09a9mt7ws3ego.js": true, "09jw9a81kexp7.js": true, "0_olwwyvc1fl6.js": true, "0_rpv5obtnl4v.js": true, "0b2h1xg1utqwk.js": true, "0cn8c5a1jti1w.js": true, "0d4arn7t5o2_8.js": true, "0e1zk41xv0wv-.js": true, "0e8qg5x6cnhgm.js": true, "0eizrzyt48d31.js": true, "0el8xy_7ukzrc.js": true, "0f3t63ugzbncq.js": true, "0f5wa-16xfi8s.js": true, "0f6hl4yshu4kf.js": true, "0g26rceu7xflf.js": true, "0gu6fmoma9xkv.js": true, "0gvi5xuy--022.js": true, "0hgr8mn2wl44_.js": true, "0ismoa4yfo814.js": true, "0jkh7-u8sl4my.js": true, "0l0d7mzkqgj8m.js": true, "0lgt0n3k9vz5g.js": true, "0mdvfdqik3u-u.js": true, "0n1pvj-sgyzjc.js": true, "0oud8amkle5q_.css": true, "0pommqd886_1_.js": true, "0qy39e_6jn8jn.js": true, "0r1g6f4hlin9p.js": true, "0rw9__eujhyfl.js": true, "0tdb07nn6btgu.js": true, "0tka2lzrqb-ik.js": true, "0tplktxyisc5z.js": true, "0uasu63raiw1z.js": true, "0wut3ybwvv6rm.js": true, "0wvf-xxtp4wsd.js": true, "0wvxirz9vdk7_.js": true, "0y2u4wc2weh3q.js": true, "0ye-emzjd0i_y.js": true, "0yphfwln9le2s.js": true, "1-h8dhdur460c.js": true, "10zu6r7xswlwn.js": true, "11rfc60gjzk6h.js": true, "12ghg6hvlkxc1.js": true, "12gyiiosr35b_.js": true, "12qlrc-qbyalf.js": true, "12skt2u9g5_55.js": true, "13-2qd4rezj-x.js": true, "16mtjxb_otx3b.js": true, "16pdkg0nslfo_.js": true, "17izmotlj8wcb.js": true, "18fqyecgqaqw5.js": true, "18pppnhwz9oyd.js": true, "1_t0hs_p-iwg6.js": true, "1_wxsrue45tfj.js": true, "1ag_u12fg5uf3.js": true, "1brie4map7e-q.js": true, "1c0g98t0wck9-.js": true, "1clmcb28rv4vq.js": true, "1csn_sb78y03i.js": true, "1czk1r9wx_x6c.js": true, "1fdqcnrwkwno3.js": true, "1fo313tor8u9m.js": true, "1guhb2_8zov40.js": true, "1gvphpoo-a30o.js": true, "1gyz357i9ol8z.js": true, "1h2g3ov2xn4tl.js": true, "1ha4oys_jo8db.js": true, "1himz2scv1b1t.js": true, "1htnyc94g8x48.js": true, "1ihiprgh4n0md.js": true, "1izzuv-5d5du4.js": true, "1jbi71i3l60th.js": true, "1k1rhxhvnayp2.js": true, "1k_fw4tadsfoj.js": true, "1kiir_p6saswz.js": true, "1krls48m_7vfb.js": true, "1l-lh8be0o8y9.js": true, "1l332oebljro_.js": true, "1my4aiwgbpzvf.js": true, "1myl6b1bpty29.js": true, "1n0rllqblbp5s.js": true, "1n9k662bde3qn.js": true, "1nqev0wp3_szg.js": true, "1o1od7zeuy1ih.js": true, "1o2z9vo-s447l.js": true, "1p-qw1z5279ys.js": true, "1p0gi1g1rt_te.js": true, "1phnj2h--iqzd.js": true, "1r40hhum32sv2.js": true, "1s1152z_6xc54.js": true, "1s7ivvr-9w1mo.js": true, "1son1_b3929ve.js": true, "1srkj51bu34-1.js": true, "1t7antjt50g4u.js": true, "1u9m340rezvkr.js": true, "1uca6ctehd_8e.js": true, "1urdzw_9t2an3.js": true, "1vy3zlphod6iy.js": true, "1wj4ffnt8hmpd.js": true, "1wo-7nk5dy5tq.js": true, "1wzdv_ztlpw_k.js": true, "1xe241k4e-jvq.js": true, "1xtg3qe9tm503.css": true, "1yykrvbljjd6e.js": true, "1zg5pd-dg7inp.js": true, "2-rrxjv181dg7.js": true, "20ys6sg3ku_yx.js": true, "20zg5awo4wh9v.js": true, "224sy47zydclp.js": true, "22bpmzjipulx_.js": true, "23264yv2mr5vg.js": true, "23jjl348sxnw1.js": true, "24i8e__d_lwng.css": true, "24qfajmy5gn9r.js": true, "251ujpd5p8119.js": true, "25esz_i6qf7mt.js": true, "26x_xn2_fo9pv.js": true, "276x2za9c5j38.js": true, "27am20j1i-dwz.js": true, "27kwuwtjsjeps.js": true, "28_rpr6njg4px.js": true, "299_2z40ds9jp.js": true, "29x0h9frp5rl-.js": true, "2_u3r6w5ixp3y.js": true, "2_uv7ri2jhpzm.js": true, "2agw3822i8ghu.js": true, "2apj8ixm4vkfw.js": true, "2axsiiyzlhfmy.js": true, "2c6ykst9fx16l.js": true, "2e-r47-23rjw_.js": true, "2e_sqwxykiy09.js": true, "2ehbic2yaso_e.js": true, "2g69xhuj5ycp6.js": true, "2ghsv7hyhkkz8.js": true, "2gzhivg7kmii5.js": true, "2hio8-0v_lcr9.css": true, "2hzu0t8vxvm-a.js": true, "2ifimwk4itvk5.js": true, "2ihzxlqci-azb.js": true, "2jjbabh0m9eck.css": true, "2jpq-d-393214.js": true, "2k1m55ndpd5mz.js": true, "2kak-0svhq-n8.js": true, "2kf5f6y6v5ucf.js": true, "2lb9fm0uoqf_q.js": true, "2o2tl1gnsqiqp.js": true, "2olgpvy9yvnv6.js": true, "2owx_jt8nr1tl.js": true, "2p4zx0cnf99hb.js": true, "2pkelukcwrb5a.js": true, "2po1pdn2d6rkz.js": true, "2pxvth9z8v1b6.js": true, "2qa6e1ibkh7ob.js": true, "2qfevekswejo1.js": true, "2rc148v9nj4ck.js": true, "2rtuhu2wx2jvm.js": true, "2sh_oi0mbhf5i.js": true, "2t55sicta7w_b.js": true, "2tf6jzxdfhgk1.js": true, "2txjqizo8egdk.js": true, "2vn0dy2rm3194.js": true, "2vq-p6bff09d7.js": true, "2w12acih4kx1i.js": true, "2w6i124fmg3u8.js": true, "2wczb-8lo83kp.js": true, "2wxfoafskgs_u.js": true, "2xi7d4kcxzx9e.js": true, "2yi0p7lrhrjna.js": true, "2zx1rmujrgxe6.js": true, "3-vhlnszolx4s.js": true, "3-xhj53l9zr_o.js": true, "30latzonpaqcm.js": true, "316s9qlet0b8f.js": true, "31nffii3k4lso.js": true, "32c-2hix_ed6-.js": true, "32u7aqn1hws4u.js": true, "335m5jqty-24i.js": true, "34-e6xy6nypbf.js": true, "342ww08hvp6j_.js": true, "34mi0d203kco4.js": true, "36daqx1q2thuj.js": true, "3846hxtarvu-s.js": true, "38q5dxewat3wn.js": true, "38u63ggib6m40.js": true, "39n0e5y1x68vl.js": true, "39t736yf90xyu.js": true, "3_0np43c5j8pq.js": true, "3_3d0vsfc5y-k.js": true, "3_5ntmtuf47f2.js": true, "3ao29waoovkk6.js": true, "3ap_wukf7qu7f.js": true, "3av9r1478moqx.js": true, "3b3qvr_qtxmhr.js": true, "3b487l8g1v3ue.js": true, "3bjldv7gzig1w.js": true, "3cj87v0dxz5f6.js": true, "3cqt-8mabugh_.js": true, "3dusj49nulf6y.js": true, "3dv8r90opf4s1.js": true, "3e0s9ktyrydsq.js": true, "3ev3txia1cesq.js": true, "3gvmfafouseo0.js": true, "3gzvi-gfv_ah3.js": true, "3h09qdk6caiue.js": true, "3i473ppse0hbg.js": true, "3i9wkuaade_ul.js": true, "3j-wtpvn_odgl.js": true, "3ku-222vyp53l.js": true, "3kwfvn75-_s48.js": true, "3lrc5czfch2rb.js": true, "3m89eaez7e8gk.js": true, "3mafnfou8bcns.js": true, "3n9mn64w5qinp.js": true, "3nswb8tj6fbt8.js": true, "3o1enx8ne0-2k.js": true, "3ogmj65eao-3_.js": true, "3ptug76_z_81o.js": true, "3qpuo2ooqzlcw.js": true, "3qs_x2hm3dm3r.js": true, "3qy_nn75azegy.js": true, "3srsbgwdxiq1e.js": true, "3tdeuzyi7z60w.js": true, "3tiedbucb22gs.js": true, "3tya_8qzszvs_.js": true, "3u-fowfp7kj98.js": true, "3ufkmvxuupzmo.js": true, "3vw_sdzwtneh-.js": true, "3w6xwfogzf9cn.js": true, "3w8wiqu9nv_od.js": true, "3wtyvucx7w7cc.js": true, "3x3obwb-4e599.js": true, "3x5fa65fckm3t.js": true, "3y645j5_ynjdf.js": true, "3yd-tc9euo0d2.css": true, "3yjq9le6_txug.js": true, "3ykxg9s1by83x.js": true, "40bji_5bmloqx.js": true, "40h6m17bfwi9_.js": true, "411_mvbbnraey.js": true, "413uuw9ea8yi5.js": true, "41f7m_c01maqz.js": true, "41m2xnht-kijl.js": true, "4357pu0ih5oj1.js": true, "438c7qdai73i2.js": true, "43heu00mx575o.js": true, "44uc_x1_00wa6.js": true, "SeedSans-Light-subset.woff2": true, "SeedSans-Medium-subset.woff2": true, "SeedSans-Regular-subset.woff2": true, "_buildManifest.js": true, "_clientMiddlewareManifest.js": true, "_ssgManifest.js": true, "auravie-favicon.svg": true, "benefits_feminine_balance.mp4": true, "benefits_hand_gummies.jpg": true, "benefits_helix_video.mp4": true, "bookend_feminine_balance.jpg": true, "bookend_pure_origin_full.jpg": true, "bundle_highlight_hand.jpg": true, "bundle_highlight_hero.jpg": true, "bundle_highlight_shelf.jpg": true, "bundle_highlight_unboxing.jpg": true, "compare_chart_bg.jpg": true, "gummy_delivery_video.mp4": true, "gummy_translucent.png": true, "hero_gummies_desktop.jpg": true, "hero_gummies_mobile.jpg": true, "how_to_use_gummies.png": true, "lineup_product_1.png": true, "lineup_product_2.png": true, "lineup_product_3.png": true, "lineup_product_4.png": true, "microbiome_female_anatomy.jpg": true, "mini_banner_gummies.mp4": true, "pouch_trimmed.png": true, "products_hero_meadow.jpg": true, "products_quiz_hand.jpg": true, "science_biofermentation_liquid.png": true, "science_flow_cytometry.png": true, "science_strain_density_plot.png": true, "science_study_pineapple.jpg": true, "science_whole_genome_circos.png": true, "shopify-cart-bridge.js": true, "social_circle_bathroom.jpg": true, "social_hand_gummies.jpg": true, "social_orange_gummy_video.mp4": true, "social_pill_microbiome.jpg": true, "social_pill_shelf.jpg": true, "social_woman_eating_gummy.webp": true, "social_woman_hat_auravie.jpg": true, "sustain_refill_pouch.jpg": true, "sustain_welcome_kit.jpg": true, "transformative_gummy_circle.jpg": true, "turbopack-3yv6cmuran_d1.js": true, "viacap_microbial_pink.jpg": true};
+    window.__SHOPIFY_THEME_CONFIG__ = {
+      shopDomain: {{ shop.permanent_domain | json }},
+      assetBase: "{{ '0oud8amkle5q_.css' | asset_url }}".split("0oud8amkle5q_.css")[0],
+      currency: {{ cart.currency.iso_code | default: shop.currency | json }},
+      currencySymbol: {{ cart.currency.symbol | default: '$' | json }},
+      country: {{ localization.country.iso_code | default: 'US' | json }},
+      sellingPlanId: {{ settings.selling_plan_id | json }},
+      variants: {
+        "syn-wk": {{ settings.variant_id_1mo | json }},
+        "syn-wk-3mo": {{ settings.variant_id_3mo | json }},
+        "syn-wk-6mo": {{ settings.variant_id_6mo | json }},
+        "syn-wk-onetime": {{ settings.variant_id_onetime | json }}
+      },
+      product: {%- if active_product != blank -%}{
+        id: {{ active_product.id | json }},
+        title: {{ active_product.title | json }},
+        handle: {{ active_product.handle | json }},
+        price: {{ active_product.price | json }},
+        compareAtPrice: {{ active_product.compare_at_price | json }},
+        featuredImage: {{ active_product.featured_image | image_url: width: 800 | json }},
+        variants: [
+          {%- for v in active_product.variants -%}
+          {
+            id: {{ v.id | json }},
+            title: {{ v.title | json }},
+            price: {{ v.price | json }},
+            compare_at_price: {{ v.compare_at_price | json }},
+            sku: {{ v.sku | json }},
+            available: {{ v.available | json }}
+          }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }{%- else -%}null{%- endif -%}
+    };
+  </script>
+  <script src="{{ 'shopify-cart-bridge.js' | asset_url }}"></script>
+  {%- if template.name == 'index' or template.suffix == 'home' -%}
+    {%- render 'head-home' -%}
+    <link rel="stylesheet" href="{{ 'ssr-product.css' | asset_url }}" />
+  {%- elsif template.name == 'product' -%}
+    {%- render 'head-product' -%}
+    <link rel="stylesheet" href="{{ 'ssr-home.css' | asset_url }}" />
+  {%- elsif template.name == 'collection' or template.name == 'list-collections' or template.suffix == 'products' -%}
+    {%- render 'head-products' -%}
+  {%- elsif template.suffix == 'science' -%}
+    {%- render 'head-science' -%}
+  {%- elsif template.name == '404' -%}
+    {%- render 'head-404' -%}
+  {%- elsif template.name == 'cart' -%}
+    <!-- Custom Seed-styled Auravie Checkout renders its own isolated styles -->
+  {%- else -%}
+    {%- render 'head-product' -%}
+    <link rel="stylesheet" href="{{ 'ssr-home.css' | asset_url }}" />
+  {%- endif -%}
+  <style id="shopify-layout-fixes">
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+    }
+    /* Compact top-left navbar pill & reduce unnecessary top space */
+    .top-navigation-styled__SiteHeaderNav-sc-5e9dea1-19,
+    .ivAivl {
+      width: auto !important;
+      max-width: fit-content !important;
+    }
+    .top-navigation-styled__NavContainer-sc-5e9dea1-1,
+    .jnfzCS {
+      width: auto !important;
+      min-height: 40px !important;
+      padding-inline: 18px !important;
+      gap: 12px !important;
+    }
+    .top-navigation-styled__TopNav-sc-5e9dea1-17,
+    .hwJYiy {
+      min-height: 40px !important;
+    }
+    .site-header__Header-sc-a3c75cb6-0,
+    .gJlHig {
+      padding-top: 8px !important;
+      padding-bottom: 8px !important;
+    }
+    /* Always hide the old Seed dark-green control variant and show Auravie variant_1 */
+    [data-homepage-variant="control"],
+    #homepage-product-carousel-control,
+    #homepage-product-highlight-control,
+    #homepage-ds01-hero {
+      display: none !important;
+    }
+    [data-homepage-variant="variant_1"] {
+      display: block !important;
+    }
+    @media (min-width: 45em) {
+      .highlight-styled__HighlightWrapper-sc-763dec93-5[variant="left"],
+      .khDFDb {
+        grid-column: 1 / span 6 !important;
+        grid-row: 1 !important;
+      }
+      .highlight-styled__HighlightHeadline-sc-763dec93-4[variant="left"],
+      .ecpKkf {
+        grid-column: 7 / span 6 !important;
+        grid-row: 1 !important;
+      }
+    }
+    .highlight-styled__HighlightFrame-sc-763dec93-3 img,
+    .hksWOQ img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+    #slide-text-container,
+    [class*="SlideTextContainer"],
+    [class*="SlideText"] {
+      opacity: 1 !important;
+      visibility: visible !important;
+      margin-top: 0 !important;
+    }
+    /* Always keep 3D Gummy Delivery video & callouts visible in Bio-Shield section */
+    [class*="DeliveryPillParts"], .dEGkvL,
+    [class*="DeliveryPillParts"] div, .dEGkvL div,
+    [class*="DeliveryPillParts"] div::before, .dEGkvL div::before,
+    [class*="DeliveryPillParts"] div::after, .dEGkvL div::after {
+      opacity: 1 !important;
+    }
+    /* Responsive fluid scaling for Desktop layout between 720px and 1199px (e.g. Shopify Theme Editor Desktop preview & laptops) */
+    @media (min-width: 45em) and (max-width: 74.9375em) {
+      .fnCvhD, [class*="buybox__Srp0Text"] {
+        width: clamp(18.5rem, 36vw, 27rem) !important;
+      }
+      .gtovJd, [class*="media-gallery__MediaGrid"] {
+        flex: 1 1 0% !important;
+        min-width: 0 !important;
+        margin-right: 1.25rem !important;
+      }
+      .coZHe, [class*="product-essentials__EssentialsGrid"] {
+        grid-template-columns: minmax(14rem, 19rem) 1fr !important;
+      }
+      .cIvXHb, [class*="comparison-table__TableWrapper"] {
+        min-width: min(44rem, 55vw) !important;
+      }
+      .pBOhH, [class*="product-transformative__TransformativeWrapper"] {
+        padding: 3rem 1.5rem !important;
+        gap: 1.5rem !important;
+      }
+      .gmGpLD, .ibbdoK, [class*="ds-product-benefit-images__Images"] {
+        --small-image: clamp(8.5rem, 14vw, 13.25rem) !important;
+      }
+      .dEGkvL, [class*="DeliveryPillParts"] {
+        left: 70% !important;
+        transform: scale(0.75) !important;
+        transform-origin: center center !important;
+      }
+    }
+  </style>
+</head>
+<body data-homepage-test="cf_homepage_benefits_nov2026:variant_1" data-mini-sale="bfcm2026:off">
+  {{ content_for_layout }}
+</body>
+</html>

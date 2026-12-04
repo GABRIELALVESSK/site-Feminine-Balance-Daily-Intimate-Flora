@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="3f5d05ac-065e-49a7-0367-309da5657285")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,981858,(e,o,t)=>{let s="/social-signon";(window.__NEXT_P=window.__NEXT_P||[]).push([s,()=>e.r(476675)]),o.hot&&o.hot.dispose(function(){window.__NEXT_P.push([s])})},476675,e=>{"use strict";var o=e.i(191788);e.s(["default",0,()=>((0,o.useEffect)(()=>{let e=new URLSearchParams(window.location.search),o=e.get("code"),t=e.get("state"),s=new BroadcastChannel("auth");s.postMessage({authCode:o,state:t}),s.close(),window.close()},[]),null)])}]);
+
+//# debugId=3f5d05ac-065e-49a7-0367-309da5657285
+//# sourceMappingURL=291csmpjll73e.js.map

@@ -1,0 +1,49 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Auravie Feminine",
+    "theme_version": "1.0.0",
+    "theme_author": "Auravie",
+    "theme_documentation_url": "https://help.shopify.com",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Feminine Balance \u2014 Shopify Mapping",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Product Variant IDs (from Shopify Admin > Products)"
+      },
+      {
+        "type": "text",
+        "id": "variant_id_1mo",
+        "label": "1 Month Variant ID (syn-wk)",
+        "info": "Numeric Shopify Variant ID for the 1-month supply (60 gummies)."
+      },
+      {
+        "type": "text",
+        "id": "variant_id_3mo",
+        "label": "3 Months Variant ID (syn-wk-3mo)",
+        "info": "Numeric Shopify Variant ID for the 3-month supply (180 gummies)."
+      },
+      {
+        "type": "text",
+        "id": "variant_id_6mo",
+        "label": "6 Months Variant ID (syn-wk-6mo)",
+        "info": "Numeric Shopify Variant ID for the 6-month supply (360 gummies)."
+      },
+      {
+        "type": "text",
+        "id": "variant_id_onetime",
+        "label": "One-Time Purchase Variant ID (syn-wk-onetime)",
+        "info": "Optional separate Variant ID for one-time purchase (defaults to 1 Month Variant ID if blank)."
+      },
+      {
+        "type": "text",
+        "id": "selling_plan_id",
+        "label": "Monthly Subscription Selling Plan ID",
+        "info": "Numeric Selling Plan ID for recurring monthly delivery (leave blank if using one-time checkout)."
+      }
+    ]
+  }
+]
